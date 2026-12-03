@@ -1,0 +1,85 @@
+39:  private final Handler handler = new Handler(Looper.getMainLooper());
+89:  private final ArrayList<RandomStep> targetRecoveryMoves=new ArrayList<>();
+93:  private final List<RandomStep> randomMoves=new ArrayList<>();
+94:  private final Random movementRandom = new Random();
+115:  private final Runnable tick = new Runnable() { @Override public void run() { step(); } };
+147:  private void step() {
+838:  private int nextRandomExploreDirection(){
+848:  private int nextRandomDirectionIndex(float playerX,float playerY){
+888:  private String learningKey(String suffix){String map=prefs==null?"Sw-Moonlit":prefs.getString("macroMap","Sw-Moonlit");return "learned_"+map.replaceAll("[^A-Za-z0-9]","_")+"_"+suffix;}
+889:  private void loadMapLearning(String map){
+898:  private void saveMapLearning(){StringBuilder raw=new StringBuilder(EDGE_GRID_SIZE*EDGE_GRID_SIZE*8),visited=new StringBuilder(EDGE_GRID_SIZE*EDGE_GRID_SIZE*8),headings=new StringBuilder();for(int y=0;y<EDGE_GRID_SIZE;y++)for(int x=0;x<EDGE_GRID_SIZE;x++)for(int d=0;d<8;d++){raw.append((char)('0'+Math.max(0,Math.min(3,blockedMoveCount[y][x][d]))));visited.append((char)('0'+Math.max(0,Math.min(9,visitedMoveCount[y][x][d]))));}for(int d=0;d<8;d++){if(d>0)headings.append(',');headings.append(learnedMoveHeading[d]?Float.toString(learnedMoveHeadingX[d]):"0").append(',').append(learnedMoveHeading[d]?Float.toString(learnedMoveHeadingY[d]):"0");}prefs.edit().putString(learningKey("edges"),raw.toString()).putString(learningKey("visited"),visited.toString()).putString(learningKey("headings"),headings.toString()).apply();}
+899:  private void recordMonsterLocation(float x,float y){
+911:  private boolean hasRevisitMonsterLocation(float x,float y,float targetX,float targetY,float pixelW,float pixelH,float maxRadius,float nearbyRadius){return nearestMonsterLocation(x,y,targetX,targetY,pixelW,pixelH,maxRadius,nearbyRadius)!=null;}
+912:  private float[] nearestMonsterLocation(float x,float y,float targetX,float targetY,float pixelW,float pixelH,float maxRadius,float nearbyRadius){
+919:  private int gridCell(float p){return Math.max(0,Math.min(EDGE_GRID_SIZE-1,(int)(clamp(p,0f,1f)*EDGE_GRID_SIZE)));}
+920:  private int headingIndex(float x,float y){
+924:  private int learnedHeadingForInput(int inputHeading){return learnedMoveHeading[inputHeading]?headingIndex(learnedMoveHeadingX[inputHeading],learnedMoveHeadingY[inputHeading]):inputHeading;}
+925:  private int predictedHeading(int command){
+930:  private void clearBlockedNeighborhood(int cx,int cy){for(int y=Math.max(0,cy-1);y<=Math.min(EDGE_GRID_SIZE-1,cy+1);y++)for(int x=Math.max(0,cx-1);x<=Math.min(EDGE_GRID_SIZE-1,cx+1);x++)for(int d=0;d<8;d++)blockedMoveCount[y][x][d]=0;if(prefs.getBoolean("learnMap",true))saveMapLearning();}
+931:  private int blockedScoreNear(int cx,int cy,int heading){int score=0;for(int y=Math.max(0,cy-1);y<=Math.min(EDGE_GRID_SIZE-1,cy+1);y++)for(int x=Math.max(0,cx-1);x<=Math.min(EDGE_GRID_SIZE-1,cx+1);x++)score+=blockedMoveCount[y][x][heading];return score;}
+932:  private boolean directionBlockedNear(int cx,int cy,int heading){
+938:  private void updateBlockedNeighborhood(int cx,int cy,int heading,boolean blocked){
+945:  private int closestCommandForHeading(float x,float y){
+955:  private void learnEdgeFromMove(float movedX,float movedY,boolean progressed){
+977:  private String randomDirectionName(int index){return new String[]{"E","SE","S","SW","W","NW","N","NE"}[index];}
+979:  private void trackRepeatedJoystickHeading(float adjustedX,float adjustedY){
+985:  private void addJoystickMove(GestureDescription.Builder builder,float stickX,float stickY,float dx,float dy,float radius,long duration,int w,int h){
+999:  private void addJoystickRecoveryArc(GestureDescription.Builder builder,float stickX,float stickY,float offsetX,float offsetY,float maxRadius,long duration,int w,int h,float side,float lateralRadius){
+1014:  private void addJoystickOffset(GestureDescription.Builder builder,float stickX,float stickY,float offsetX,float offsetY,float maxRadius,long duration,int w,int h){
+1028:  private void captureRandomMoveNavigateOrigin(){
+1041:  private void recordTargetRecoveryMove(float dx,float dy,float radius,long duration){
+1047:  private void discardPendingTargetRecoveryMove(){
+1052:  private void addWaypointMove(GestureDescription.Builder builder,float dx,float dy,float distance,int w,int h){
+1070:  private void resetRandomTrailAtPlayer(){resetRandomTrailAtPlayer(prefs.getFloat("playerX",.5f),prefs.getFloat("playerY",.5f));}
+1071:  private void resetRandomTrailAtPlayer(float playerX,float playerY){randomStartX=randomMapX=playerX;randomStartY=randomMapY=playerY;prefs.edit().putFloat("macroOriginX",randomStartX).putFloat("macroOriginY",randomStartY).putBoolean("macroOriginReady",true).putString("randomTrail",String.format(java.util.Locale.US,"%.4f,%.4f",randomStartX,randomStartY)).apply();}
+1072:  private float mapViewX(float worldX,float width){float margin=Math.min(dp(11),Math.max(0,width*.5f));float origin=prefs.getBoolean("macroOriginReady",false)?prefs.getFloat("macroOriginX",.5f):prefs.getFloat("playerX",.5f);return clamp((worldX-origin+.5f)*width,margin,Math.max(margin,width-margin));}
+1073:  private float mapViewY(float worldY,float height){float margin=Math.min(dp(11),Math.max(0,height*.5f));float origin=prefs.getBoolean("macroOriginReady",false)?prefs.getFloat("macroOriginY",.5f):prefs.getFloat("playerY",.5f);return clamp((worldY-origin+.5f)*height,margin,Math.max(margin,height-margin));}
+1074:  private void recordRandomMove(float dx,float dy,float step){randomMapX=clamp(randomMapX+dx*step,.02f,.98f);randomMapY=clamp(randomMapY+dy*step,.02f,.98f);}
+1075:  private void drawRandomTrail(Canvas c,Paint p,float w,float h,float width){if(!prefs.getBoolean("randomMode",false))return;String raw=prefs.getString("randomTrail","");String[] points=raw.isEmpty()?new String[0]:raw.split(";");float lastX=-1,lastY=-1;p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(width);p.setColor(Color.MAGENTA);for(String point:points){String[] xy=point.split(",");if(xy.length!=2)continue;try{float x=mapViewX(Float.parseFloat(xy[0]),w),y=mapViewY(Float.parseFloat(xy[1]),h);if(lastX>=0)c.drawLine(lastX,lastY,x,y,p);lastX=x;lastY=y;}catch(Exception ignored){}}if(lastX>=0){p.setStyle(Paint.Style.FILL);c.drawCircle(lastX,lastY,width*1.8f,p);}p.setStyle(Paint.Style.FILL);}
+1076:  private static class RandomStep{final float dx,dy,joystickRadius,mapStep;final long duration;RandomStep(float dx,float dy,float joystickRadius,float mapStep,long duration){this.dx=dx;this.dy=dy;this.joystickRadius=joystickRadius;this.mapStep=mapStep;this.duration=duration;}}
+1077:  private boolean advanceWaypoint(List<Point> route,boolean loopRoute,boolean skipped,long now){
+1094:  private void addScreenTap(GestureDescription.Builder b,float x,float y){Path tap=new Path();tap.moveTo(x,y);tap.lineTo(x+.1f,y+.1f);b.addStroke(new GestureDescription.StrokeDescription(tap,0,90));}
+1095:  private void addHold(GestureDescription.Builder b,String key,int i,int w,int h,long holdMs) {
+1106:  private void addTap(GestureDescription.Builder b,String key,int i,boolean attack,int w,int h) {
+1117:  private void updatePicker() {
+1132:  private int[] realScreenSize(){DisplayMetrics metrics=new DisplayMetrics();Display display=((WindowManager)getSystemService(WINDOW_SERVICE)).getDefaultDisplay();display.getRealMetrics(metrics);return new int[]{metrics.widthPixels,metrics.heightPixels};}
+1133:  private String pickerKey(String target,boolean x){if(target.equals("stick"))return x?"stickX":"stickY";return target+(x?"x":"y");}
+1134:  private void removePicker(){ if(picker!=null){try{((WindowManager)getSystemService(WINDOW_SERVICE)).removeView(picker);}catch(Exception ignored){} picker=null;} }
+1135:  private void updateMainTab(){if(prefs==null)return;if(prefs.getBoolean("mainMinimized",false))ensureMainTab();else removeMainTab();}
+1136:  private void ensureMainTab(){if(mainTab!=null)return;TextView tab=new TextView(this);tab.setText("Main");tab.setContentDescription("Open main settings window");tab.setTextColor(Color.WHITE);tab.setTextSize(12);tab.setGravity(Gravity.CENTER);tab.setBackgroundColor(Color.rgb(32,74,124));tab.setOnClickListener(v->{prefs.edit().putBoolean("mainMinimized",false).apply();removeMainTab();Intent i=new Intent(this,MainActivity.class);i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);startActivity(i);});mainTab=tab;miniWm=(WindowManager)getSystemService(WINDOW_SERVICE);WindowManager.LayoutParams lp=new WindowManager.LayoutParams(dp(54),dp(76),WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);lp.gravity=Gravity.TOP|Gravity.LEFT;int sh=getResources().getDisplayMetrics().heightPixels;lp.x=0;lp.y=Math.max(0,sh/2-dp(38));try{miniWm.addView(mainTab,lp);}catch(Exception ignored){mainTab=null;}}
+1137:  private void removeMainTab(){if(mainTab!=null){try{miniWm.removeView(mainTab);}catch(Exception ignored){}mainTab=null;}}
+1138:  private void updateMinimapOutline(){
+1171:  private void drawMinimapMarker(Canvas canvas,float x,float y,int color,Paint paint){
+1176:  private void drawPlayerAnchorX(Canvas canvas,float x,float y,Paint paint){
+1181:  private void refreshMinimapOverlay(){
+1187:  private void removeMinimapOutline(){if(minimapOutline!=null){try{((WindowManager)getSystemService(WINDOW_SERVICE)).removeView(minimapOutline);}catch(Exception ignored){}minimapOutline=null;}}
+1188:  private void updateMiniWindow(){
+1217:  private void launchMainToStartBot(){prefs.edit().putBoolean("miniHiddenByUser",true).apply();miniMinimized=false;removeMiniWindow();removeMiniTab();Intent i=new Intent(this,MainActivity.class).putExtra("start_bot",true);i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);startActivity(i);}
+1218:  private void closeMiniAndReturnMain(){stopBotKeepMini();prefs.edit().putBoolean("miniHiddenByUser",true).putBoolean("routeWindowVisible",false).putBoolean("mainMinimized",false).apply();miniMinimized=false;removeMiniWindow();removeMiniTab();removeMainTab();Intent i=new Intent(this,MainActivity.class);i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);startActivity(i);}
+1219:  private void ensureMiniTab(){if(miniTab!=null)return;TextView tab=new TextView(this);tab.setText("Bot");tab.setTextColor(Color.WHITE);tab.setTextSize(12);tab.setGravity(Gravity.CENTER);tab.setBackgroundColor(Color.rgb(25,130,115));tab.setOnClickListener(v->{miniMinimized=false;removeMiniTab();updateMiniWindow();});miniTab=tab;miniWm=(WindowManager)getSystemService(WINDOW_SERVICE);WindowManager.LayoutParams lp=new WindowManager.LayoutParams(dp(48),dp(96),WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);lp.gravity=Gravity.TOP|Gravity.LEFT;int sw=getResources().getDisplayMetrics().widthPixels,sh=getResources().getDisplayMetrics().heightPixels;lp.x=Math.max(0,sw-dp(48));lp.y=Math.max(0,sh/2-dp(48));try{miniWm.addView(miniTab,lp);}catch(Exception ignored){miniTab=null;}}
+1220:  private void removeMiniTab(){if(miniTab!=null){try{miniWm.removeView(miniTab);}catch(Exception ignored){}miniTab=null;}}
+1221:  private void removeMiniWindow(){if(miniWindow!=null){try{miniWm.removeView(miniWindow);}catch(Exception ignored){}miniWindow=null;miniMapView=null;miniState=null;miniActions=null;miniTargetStatus=null;miniStartButton=null;}if(prefs!=null)prefs.edit().putBoolean("routeWindowVisible",false).apply();}
+1291:  private int systemAccentColor(){TypedValue value=new TypedValue();return getTheme().resolveAttribute(android.R.attr.colorAccent,value,true)?value.data:Color.CYAN;}
+1292:  private void clearSkillIndicators(){SharedPreferences.Editor e=prefs.edit();for(int i=0;i<6;i++)e.putBoolean("a"+i+"active",false);e.apply();}
+1293:  private void resetTimers(){for(int i=0;i<6;i++)attackInitialized[i]=false;for(int i=0;i<6;i++)otherInitialized[i]=false;attackSequenceIndex=0;otherSequenceIndex=0;}
+1294:  private void stopBotKeepRoute(){if(prefs!=null)prefs.edit().putBoolean("running",false).putBoolean("mapTracking",false).putBoolean("returnNavigateFound",false).putString("botState","BOT STOPPED").putString("returnFlow","").putBoolean("returnTargetFound",false).putBoolean("miniHiddenByUser",false).putBoolean("routeWindowVisible",true).putLong("returnNextAt",0).putInt("currentWaypoint",-1).apply();stopService(new Intent(this,CaptureService.class));removeMinimapOutline();wasRunning=false;busy=false;handler.removeCallbacks(tick);clearSkillIndicators();removePicker();if(miniWindow!=null&&miniState!=null){miniState.setText("BOT STOPPED");miniActions.setText("Skills: idle");if(miniMapView!=null)miniMapView.invalidate();}handler.postDelayed(tick,350);}
+1295:  private void stopBotKeepMini(){if(prefs!=null)prefs.edit().putBoolean("running",false).putBoolean("mapTracking",false).putBoolean("returnNavigateFound",false).putString("botState","BOT STOPPED").putString("returnFlow","").putBoolean("returnTargetFound",false).putBoolean("miniHiddenByUser",true).putBoolean("routeWindowVisible",false).putLong("returnNextAt",0).putInt("currentWaypoint",-1).apply();stopService(new Intent(this,CaptureService.class));removeMinimapOutline();wasRunning=false;busy=false;handler.removeCallbacks(tick);clearSkillIndicators();removePicker();if(miniWindow!=null){miniState.setText("BOT STOPPED");miniActions.setText("Skills: idle");miniMapView.invalidate();}if(miniTab instanceof TextView)((TextView)miniTab).setText("Bot");handler.postDelayed(tick,350);}
+1296:  private void stopMacro(){removeMinimapOutline();if(prefs!=null)prefs.edit().putBoolean("running",false).putBoolean("mapTracking",false).putBoolean("miniHiddenByUser",true).putBoolean("routeWindowVisible",false).putBoolean("returnNavigateFound",false).putString("botState","BOT STOPPED").putString("returnFlow","").putBoolean("returnTargetFound",false).putLong("returnNextAt",0).apply();stopService(new Intent(this,CaptureService.class));wasRunning=false;busy=false;handler.removeCallbacks(tick);removePicker();removeMiniWindow();removeMiniTab();removeMainTab();}
+1297:  private int nextSequenceAction(boolean attack,long now,boolean enemy){
+1314:  private float delay(String key){return Math.max(0,parse(prefs.getString(key+"delay","0"),0))*1000f;}
+1315:  private long interval(String key,float fallback){return (long)(Math.max(.25f,parse(prefs.getString(key+"interval",String.valueOf(fallback)),fallback))*1000);}
+1316:  private float pct(String key,String fallback){return parse(prefs.getString(key,fallback),parse(fallback,50));}
+1317:  private float parse(String s,float fallback){try{return Float.parseFloat(s);}catch(Exception e){return fallback;}}
+1318:  private float clamp(float x,float a,float b){return Math.max(a,Math.min(b,x));}
+1319:  private List<Point> parsePoints(String raw){List<Point> out=new ArrayList<>();for(String s:raw.split(";")){String[]xy=s.trim().split(",");if(xy.length!=2)continue;try{out.add(new Point(Float.parseFloat(xy[0]),Float.parseFloat(xy[1])));}catch(Exception ignored){}}return out;}
+1321:  private static class Point{final float x,y;Point(float x,float y){this.x=x;this.y=y;}}
+1322:  private int enabledAttackSkillMask(){int mask=0;for(int i=0;i<6;i++)if(prefs.getBoolean("a"+i+"on",false))mask|=1<<i;return mask;}
+1323:  private float[] chooseRadiusSafeRandomMove(float targetDx,float targetDy,float radius,float requestedStep,float playerX,float playerY){
+1349:  private float cosineRotation(){return (float)Math.cos(minimapSteeringRotation);}
+1350:  private float sineRotation(){return (float)Math.sin(minimapSteeringRotation);}
+1351:  private float maxMoveInsideReturnRadius(float targetDx,float targetDy,float moveX,float moveY,float radius){
+1359:  private int displayRotation(){try{return ((WindowManager)getSystemService(WINDOW_SERVICE)).getDefaultDisplay().getRotation();}catch(Exception ignored){return Surface.ROTATION_0;}}
+1360:  private boolean isReverseLandscape(){int rotation=displayRotation();return rotation==Surface.ROTATION_90||rotation==Surface.ROTATION_270;}
+1361:  private float miniPct(String key,String fallback){int rotation=displayRotation();String orientedKey=key+"_rot"+rotation;if(prefs.contains(orientedKey))return prefs.getFloat(orientedKey,parse(fallback,50));if(isReverseLandscape()){if(key.equals("miniX"))return 76.5f;if(key.equals("miniY"))return 0f;if(key.equals("miniW"))return 15.7f;if(key.equals("miniH"))return 23f;}return pct(key,fallback);}
+1362:  private int dp(float value){return (int)(value*getResources().getDisplayMetrics().density+0.5f);}

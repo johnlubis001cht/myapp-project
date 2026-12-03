@@ -1,0 +1,91 @@
+55:    private final Handler handler = new Handler(Looper.getMainLooper());
+114:    private final byte[][][] blockedMoveCount = (byte[][][]) Array.newInstance((Class<?>) Byte.TYPE, EDGE_GRID_SIZE, EDGE_GRID_SIZE, 8);
+115:    private final byte[][][] visitedMoveCount = (byte[][][]) Array.newInstance((Class<?>) Byte.TYPE, EDGE_GRID_SIZE, EDGE_GRID_SIZE, 8);
+128:    private final ArrayList<RandomStep> targetRecoveryMoves = new ArrayList<>();
+136:    private final List<RandomStep> randomMoves = new ArrayList();
+137:    private final Random movementRandom = new Random();
+158:    private final Runnable tick = new Runnable() { // from class: com.diablombot.MacroAccessibilityService.1
+190:    public void onServiceConnected() {
+208:    public void onConfigurationChanged(Configuration configuration) {
+228:    public void onAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+232:    public void onInterrupt() {
+237:    protected boolean onKeyEvent(KeyEvent keyEvent) {
+383:    public void step() {
+391:    private int nextRandomExploreDirection() {
+418:    private int nextRandomDirectionIndex(float f, float f2) {
+505:    public String learningKey(String str) {
+509:    private void loadMapLearning(String str) {
+572:    private void saveMapLearning() {
+603:    private void recordMonsterLocation(float r13, float r14) {
+611:    private boolean hasRevisitMonsterLocation(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+615:    private float[] nearestMonsterLocation(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+741:    private int gridCell(float f) {
+745:    private int headingIndex(float f, float f2) {
+754:    private int learnedHeadingForInput(int i) {
+758:    private int predictedHeading(int i) {
+763:    private void clearBlockedNeighborhood(int i, int i2) {
+776:    private int blockedScoreNear(int i, int i2, int i3) {
+786:    private boolean directionBlockedNear(int i, int i2, int i3) {
+797:    private void updateBlockedNeighborhood(int i, int i2, int i3, boolean z) {
+812:    private int closestCommandForHeading(float f, float f2) {
+829:    private void learnEdgeFromMove(float f, float f2, boolean z) {
+868:    private String randomDirectionName(int i) {
+872:    private void trackRepeatedJoystickHeading(float f, float f2) {
+891:    private void addJoystickMove(GestureDescription.Builder builder, float f, float f2, float f3, float f4, float f5, long j, int i, int i2) {
+911:    private void addJoystickRecoveryArc(GestureDescription.Builder builder, float f, float f2, float f3, float f4, float f5, long j, int i, int i2, float f6, float f7) {
+942:    private void addJoystickOffset(GestureDescription.Builder builder, float f, float f2, float f3, float f4, float f5, long j, int i, int i2) {
+967:    private void captureRandomMoveNavigateOrigin() {
+988:    private void recordTargetRecoveryMove(float f, float f2, float f3, long j) {
+1000:    public void discardPendingTargetRecoveryMove() {
+1009:    private void addWaypointMove(GestureDescription.Builder builder, float f, float f2, float f3, int i, int i2) {
+1026:    private void resetRandomTrailAtPlayer() {
+1030:    private void resetRandomTrailAtPlayer(float f, float f2) {
+1039:    public float mapViewX(float f, float f2) {
+1054:    public float mapViewY(float f, float f2) {
+1068:    private void recordRandomMove(float f, float f2, float f3) {
+1090:    public void drawRandomTrail(Canvas canvas, Paint paint, float f, float f2, float f3) {
+1123:    public boolean advanceWaypoint(List<Point> list, boolean z, boolean z2, long j) {
+1166:    private void addScreenTap(GestureDescription.Builder builder, float f, float f2) {
+1173:    private void addHold(GestureDescription.Builder builder, String str, int i, int i2, int i3, long j) {
+1189:    private void addTap(GestureDescription.Builder builder, String str, int i, boolean z, int i2, int i3) {
+1227:    private void updatePicker() {
+1288:    public int[] realScreenSize() {
+1295:    public String pickerKey(String str, boolean z) {
+1303:    public void removePicker() {
+1314:    public void updateMainTab() {
+1325:    private void ensureMainTab() {
+1365:    private void removeMainTab() {
+1375:    private void updateMinimapOutline() {
+1449:    public void drawMinimapMarker(Canvas canvas, float f, float f2, int i, Paint paint) {
+1467:    private void drawPlayerAnchorX(Canvas canvas, float f, float f2, Paint paint) {
+1485:    private void refreshMinimapOverlay() {
+1504:    private void removeMinimapOutline() {
+1514:    private void updateMiniWindow() {
+1733:    private void launchMainToStartBot() {
+1743:    private void closeMiniAndReturnMain() {
+1755:    private void ensureMiniTab() {
+1793:    private void removeMiniTab() {
+1803:    private void removeMiniWindow() {
+2243:    private int systemAccentColor() {
+2251:    private void clearSkillIndicators() {
+2259:    private void resetTimers() {
+2270:    private void stopBotKeepRoute() {
+2291:    private void stopBotKeepMini() {
+2313:    private void stopMacro() {
+2328:    private int nextSequenceAction(boolean z, long j, boolean z2) {
+2349:    public float delay(String str) {
+2354:    public long interval(String str, float f) {
+2358:    private float pct(String str, String str2) {
+2363:    public float parse(String str, float f) {
+2372:    public float clamp(float f, float f2, float f3) {
+2377:    public List<Point> parsePoints(String str) {
+2402:    public void onDestroy() {
+2420:    public int enabledAttackSkillMask() {
+2430:    private float[] chooseRadiusSafeRandomMove(float f, float f2, float f3, float f4, float f5, float f6) {
+2490:    private float cosineRotation() {
+2494:    private float sineRotation() {
+2498:    private float maxMoveInsideReturnRadius(float f, float f2, float f3, float f4, float f5) {
+2509:    public int displayRotation() {
+2517:    private boolean isReverseLandscape() {
+2523:    public float miniPct(String str, String str2) {
+2546:    public int dp(float f) {

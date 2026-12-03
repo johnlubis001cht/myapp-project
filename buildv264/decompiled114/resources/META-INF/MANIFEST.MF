@@ -1,0 +1,44 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: dtjvz2ncNHKGOPzv1A07Mn+Xb8NCx1KsjcbxLLt+Ybw=
+
+Name: assets/gems.jpg
+SHA-256-Digest: cablvm+l9rzwrCVQy+dh2Q+WiQaa1GdrsMKP0e3px7A=
+
+Name: assets/hand.jpg
+SHA-256-Digest: m2GjtwuwbnJzpxttmZ0dcHx0/t62y982zzyz8lCEu3w=
+
+Name: assets/maps/sw-glade.jpg
+SHA-256-Digest: kez0jueWjrRw3x/GRgcUKVmjsGOY01vsIKJoGeJ0dTY=
+
+Name: assets/maps/sw-moonlit.jpg
+SHA-256-Digest: uV2r6sw8tBnx9+dbqc1Huv1VkYbX/zgLIycQODddgjs=
+
+Name: assets/maps/sw-wicker.jpg
+SHA-256-Digest: ss2VBT6hLAKqnO3bdR734tTYlq96qEV0ctyleShiwck=
+
+Name: assets/mines.jpg
+SHA-256-Digest: 3MAaiFLGe/qFCK3B+nFGBXY1EGRaoChRcD/aA+Zki9w=
+
+Name: assets/navigate.jpg
+SHA-256-Digest: K8Y1sQ+68hu3Kh+hG/JHe3Zb3fyn5rGtxHQOgGXiN9s=
+
+Name: assets/pickaxe.jpg
+SHA-256-Digest: 2ogXapDzAflKdhXnTbyUcgrPDeZtK+8vuJeK/cbQ4jc=
+
+Name: assets/target.jpg
+SHA-256-Digest: fiQKlWzTkz7v2eOWNgOYzN+VOkqMw1T7ASe5BqnuPu0=
+
+Name: classes.dex
+SHA-256-Digest: wgW61q5HXiC3d3M+h7HvgWcUzpdk/gDX4U1NgaXr+vQ=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: FUmoF7XEoOrlmqRxWA0wWUoO3FDa+XFNYY3l+ysugUM=
+
+Name: res/xml/accessibility_service_config.xml
+SHA-256-Digest: yu7I9ivAla+2ROfrvjhB7Pr7MMJVmC1W/3aGrW/omGY=
+
+Name: resources.arsc
+SHA-256-Digest: T2Z6hhiWmLFWCZ7dtSdlhjmOZOiQnFtZSeOEqkW9OK0=
+

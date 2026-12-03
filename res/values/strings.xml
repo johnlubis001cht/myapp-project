@@ -1,0 +1,3 @@
+<resources>
+  <string name="service_description">Performs the movement and skill taps configured in Diablo M Bot while the service is running.</string>
+</resources>

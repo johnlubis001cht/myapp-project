@@ -1,0 +1,47 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: zRwDNwE3WFyh7KOHmYV/KmTjDXwB2d9OCBm5dnP4wGE=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: 3Y7g+w5kW0H6+51LOul5Eviqz7gLZnug4YZLPw5XR3k=
+
+Name: assets/gems.jpg
+SHA-256-Digest: P39/onMOD/THuqlD8I92nEVjMvyVhs+2YS1vqypkCs0=
+
+Name: assets/hand.jpg
+SHA-256-Digest: 7qtARgrZNd5aaK5pnQNwxQcFMbPTKybRND1JIOScxPQ=
+
+Name: assets/maps/sw-glade.jpg
+SHA-256-Digest: wKRCYbLtZv+CPIJSGhHZ1CLohjJ8npNO6iAms91Jjus=
+
+Name: assets/maps/sw-moonlit.jpg
+SHA-256-Digest: u6TfVrgFvb6YvwCm3/lQvbzAFl5cE78Dv94VEnfP96k=
+
+Name: assets/maps/sw-wicker.jpg
+SHA-256-Digest: PDsGzbhBZ6qv0BDqeGIKQdeO4vIUJR2jBvS2jhVUrmA=
+
+Name: assets/mines.jpg
+SHA-256-Digest: liznwJAfis/n7QcE6ifXE/Sz75J7SUaoZ6EEGkTz5Zg=
+
+Name: assets/navigate.jpg
+SHA-256-Digest: SOmL3+8nUhIZTO8+BL/jvtCD+am++LeUucAGl8nUIcg=
+
+Name: assets/pickaxe.jpg
+SHA-256-Digest: ZHemXTAC8WysMmuEtKJQlJfouy1PIMfde2MPtMVJAz8=
+
+Name: assets/target.jpg
+SHA-256-Digest: 8rEK2czxyWB/KOOpGbxIFzzOGiV+wNXEjyXefrB7gQQ=
+
+Name: classes.dex
+SHA-256-Digest: zD7RTO21YXv7J64NB/YKmoDZs2ahxbp5TjUXZTGrtas=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: CXSs0MNBHdqmzV6K0ug9OSL/vsU8SimaF4/7GzrDqkk=
+
+Name: res/xml/accessibility_service_config.xml
+SHA-256-Digest: l/WJXi0k4zXcmRrkzzBvYE8+rQ5wBHKZcsfJt8xnuug=
+
+Name: resources.arsc
+SHA-256-Digest: u0EIU9GLyDcwrn9qMYNYkyuUqfwZUiEbe4oONeZN1sA=
+
